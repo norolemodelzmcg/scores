@@ -290,6 +290,7 @@ h1 {
   overflow-x: auto;
 }
 .standing-row {
+  min-width: 580px;
   min-height: 58px;
   display: grid;
   grid-template-columns: minmax(220px, 1fr) repeat(8, 40px);

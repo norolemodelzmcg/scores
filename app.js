@@ -72,15 +72,15 @@ const footballStandings = {
 
 const basketballStandings = {
   bsl: [
-    ["Anadolu Efes", "EFES", 20, 16, 4, 6],
-    ["Fenerbahçe Beko", "FBK", 20, 15, 5, 5],
-    ["Beşiktaş", "BJK", 20, 13, 7, 7],
-    ["Galatasaray", "GSKB", 20, 12, 8, 8],
+    ["Anadolu Efes", "EFES", 20, 16, 4, 80],
+    ["Fenerbahçe Beko", "FBK", 20, 15, 5, 75],
+    ["Beşiktaş", "BJK", 20, 13, 7, 65],
+    ["Galatasaray", "GSKB", 20, 12, 8, 60],
   ],
   tbl: [
-    ["Merkezefendi", "MER", 18, 13, 5, 8],
-    ["Yalovaspor", "YAL", 18, 12, 6, 6],
-    ["Mersin MSK", "MER", 18, 10, 8, 10],
+    ["Merkezefendi", "MER", 18, 13, 5, 72],
+    ["Yalovaspor", "YAL", 18, 12, 6, 67],
+    ["Mersin MSK", "MER", 18, 10, 8, 56],
   ],
 };
 
