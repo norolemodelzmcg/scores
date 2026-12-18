@@ -285,6 +285,54 @@ h1 {
 }
 .team.away .team-button { text-align: right; }
 
+.standing-table {
+  width: 100%;
+  overflow-x: auto;
+}
+.standing-row {
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) repeat(8, 40px);
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.standing-row:last-child { border-bottom: 0; }
+.standing-row.heading {
+  min-height: 38px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.standing-row.heading > span:first-child { text-align: left; }
+.standing-row.basketball {
+  grid-template-columns: minmax(220px, 1fr) repeat(4, 64px);
+}
+.standing-team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--text);
+  text-align: left;
+}
+.standing-position {
+  width: 20px;
+  color: var(--muted);
+  text-align: center;
+  font-family: "Space Grotesk", sans-serif;
+}
+.standing-points { color: var(--green); }
+.league-empty {
+  padding: 28px 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;

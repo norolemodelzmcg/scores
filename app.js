@@ -39,6 +39,51 @@ const basketballMatches = [
   { league: "tbl", minute: "Devre", home: "Merkezefendi", away: "Yalovaspor", homeScore: 39, awayScore: 42, homeCode: "MER", awayCode: "YAL" },
 ];
 
+const footballStandings = {
+  superlig: [
+    ["Galatasaray", "GS", 22, 15, 5, 2, 48, 20, 50],
+    ["Fenerbahçe", "FB", 22, 14, 6, 2, 44, 18, 48],
+    ["Trabzonspor", "TS", 22, 13, 5, 4, 39, 21, 44],
+    ["Beşiktaş", "BJK", 22, 12, 6, 4, 35, 22, 42],
+    ["Başakşehir FK", "BSK", 22, 10, 7, 5, 31, 24, 37],
+  ],
+  "1lig": [
+    ["Eyüpspor", "EYP", 22, 14, 5, 3, 40, 18, 47],
+    ["Gençlerbirliği", "GEN", 22, 13, 6, 3, 38, 21, 45],
+    ["MKE Ankaragücü", "ANK", 22, 12, 7, 3, 35, 20, 43],
+    ["Bandırmaspor", "BAN", 22, 11, 6, 5, 32, 24, 39],
+  ],
+  "2lig": [
+    ["Ankara Demirspor", "AND", 20, 13, 4, 3, 35, 14, 43],
+    ["İnegölspor", "INE", 20, 12, 5, 3, 31, 17, 41],
+    ["Kırklarelispor", "KIR", 20, 11, 6, 3, 29, 16, 39],
+  ],
+  "3lig": [
+    ["Ergene Velimeşe", "EVS", 18, 12, 4, 2, 34, 15, 40],
+    ["Artvin Hopaspor", "ART", 18, 10, 5, 3, 28, 19, 35],
+    ["Karaman FK", "KRM", 18, 9, 6, 3, 26, 18, 33],
+  ],
+  bal: [
+    ["1926 Bulancakspor", "192", 16, 11, 3, 2, 32, 12, 36],
+    ["Zonguldak Kömürspor", "ZON", 16, 10, 4, 2, 29, 15, 34],
+    ["Çankırıspor", "CNK", 16, 9, 5, 2, 25, 14, 32],
+  ],
+};
+
+const basketballStandings = {
+  bsl: [
+    ["Anadolu Efes", "EFES", 20, 16, 4, 6],
+    ["Fenerbahçe Beko", "FBK", 20, 15, 5, 5],
+    ["Beşiktaş", "BJK", 20, 13, 7, 7],
+    ["Galatasaray", "GSKB", 20, 12, 8, 8],
+  ],
+  tbl: [
+    ["Merkezefendi", "MER", 18, 13, 5, 8],
+    ["Yalovaspor", "YAL", 18, 12, 6, 6],
+    ["Mersin MSK", "MER", 18, 10, 8, 10],
+  ],
+};
+
 let activeSport = "football";
 let activeLeague = "all";
 let activeView = "live";
@@ -71,6 +116,13 @@ function renderFilters() {
 function render() {
   renderFilters();
   const { leagues, matches } = currentConfig();
+  if (activeView === "standings") {
+    renderStandings(leagues);
+    document.getElementById("lastUpdate").textContent =
+      `Son güncelleme: ${new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}`;
+    return;
+  }
+
   let filtered = matches.filter((match) => activeLeague === "all" || match.league === activeLeague);
 
   if (activeView === "favorites") {
@@ -119,6 +171,55 @@ function render() {
   const now = new Date();
   document.getElementById("lastUpdate").textContent =
     `Son güncelleme: ${now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}`;
+}
+
+function renderStandings(leagues) {
+  const standings = activeSport === "football" ? footballStandings : basketballStandings;
+  const selectedLeagues = activeLeague === "all"
+    ? leagues
+    : leagues.filter((league) => league.id === activeLeague);
+
+  const container = document.getElementById("matches");
+  container.innerHTML = selectedLeagues.map((league) => {
+    const rows = standings[league.id] || [];
+    const isFootball = activeSport === "football";
+    return `
+      <article class="league standings">
+        <div class="league-header"><span class="league-logo">${league.code}</span><span>${league.name}</span></div>
+        ${rows.length ? `
+          <div class="standing-table" role="table" aria-label="${league.name} puan tablosu">
+            <div class="standing-row heading" role="row">
+              <span role="columnheader">Takım</span>
+              ${isFootball
+                ? "<span role=\"columnheader\">O</span><span role=\"columnheader\">G</span><span role=\"columnheader\">B</span><span role=\"columnheader\">M</span><span role=\"columnheader\">A</span><span role=\"columnheader\">Y</span><span role=\"columnheader\">AV</span><span role=\"columnheader\">P</span>"
+                : "<span role=\"columnheader\">O</span><span role=\"columnheader\">G</span><span role=\"columnheader\">M</span><span role=\"columnheader\">Ort.</span>"}
+            </div>
+            ${rows.map((row, index) => {
+              const [name, code, played, won, tiedOrLost, lostOrEmpty, ...rest] = row;
+              if (isFootball) {
+                const [drawn, losses, goalsFor, goalsAgainst, points] = [tiedOrLost, lostOrEmpty, ...rest];
+                const difference = goalsFor - goalsAgainst;
+                return `
+                  <div class="standing-row" role="row">
+                    <span class="standing-team"><b class="standing-position">${index + 1}</b><span class="team-badge">${code}</span><button class="team-button" data-team="${code}" data-name="${name}">${name}</button></span>
+                    <span>${played}</span><span>${won}</span><span>${drawn}</span><span>${losses}</span><span>${goalsFor}</span><span>${goalsAgainst}</span><span>${difference > 0 ? "+" : ""}${difference}</span><b class="standing-points">${points}</b>
+                  </div>`;
+              }
+              const [basketPlayed, basketWon, basketLost, percentage] = [played, won, tiedOrLost, lostOrEmpty];
+              return `
+                <div class="standing-row basketball" role="row">
+                  <span class="standing-team"><b class="standing-position">${index + 1}</b><span class="team-badge">${code}</span><button class="team-button" data-team="${code}" data-name="${name}">${name}</button></span>
+                  <span>${basketPlayed}</span><span>${basketWon}</span><span>${basketLost}</span><b class="standing-points">${percentage}%</b>
+                </div>`;
+            }).join("")}
+          </div>
+        ` : `<div class="league-empty">Bu lig için puan verisi bulunamadı.</div>`}
+      </article>`;
+  }).join("");
+
+  container.querySelectorAll(".team-button").forEach((button) => {
+    button.addEventListener("click", () => openTeam(button.dataset.team, button.dataset.name));
+  });
 }
 
 function openTeam(code, name) {
