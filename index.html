@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090d12" />
+    <title>scores - Canlı Futbol ve Basketbol Sonuçları</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkorHub ana sayfa">
+        <span class="brand-mark"><span></span></span>
+        <span>scores</span>
+      </a>
+      <nav class="nav" aria-label="Ana menü">
+        <button class="nav-link active" data-view="live">Canlı</button>
+        <button class="nav-link" data-view="today">Bugün</button>
+        <button class="nav-link" data-view="favorites">Favoriler</button>
+      </nav>
+      <button class="icon-button" id="themeButton" aria-label="Tema değiştir">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.04-1-.12-1.5A7 7 0 0 1 12 3Z"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow"><span></span> CANLI SKORLAR</p>
+          <h1>Maçları kaçırma.</h1>
+        </div>
+        <div class="status-pill"><span id="statusDot"></span><span id="statusText">Test verisi</span></div>
+      </section>
+
+      <section class="sport-tabs" aria-label="Spor türleri">
+        <button class="sport-tab active" data-sport="football">Futbol</button>
+        <button class="sport-tab" data-sport="basketball">Basketbol</button>
+      </section>
+
+      <section class="filters" id="leagueFilters" aria-label="Lig filtreleri">
+      </section>
+
+      <section class="matches" id="matches" aria-live="polite"></section>
+    </main>
+
+    <div class="modal-backdrop" id="playerModal" hidden>
+      <aside class="player-panel" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+        <button class="close-button" id="closeModal" aria-label="Kapat">×</button>
+        <div id="playerContent"></div>
+      </aside>
+    </div>
+
+    <footer>
+      <span>scores</span>
+      <span id="lastUpdate">Son güncelleme: --:--</span>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
